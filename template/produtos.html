@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if categoria %}{{ categoria.nome }}{% elif termo_busca %}Busca: {{ termo_busca }}{% else %}Coleção{% endif %} | Lojinha{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <header class="catalog-header">
+        <h1>
+            {% if categoria %}
+                {{ categoria.nome }}
+            {% elif termo_busca %}
+                Resultados para "{{ termo_busca }}"
+            {% else %}
+                A coleção
+            {% endif %}
+        </h1>
+        <p>Peças escolhidas para fazer parte do seu dia a dia.</p>
+    </header>
+    <section class="catalog-content product-grid" aria-label="Produtos">
+        {% for produto in produtos %}
+            {% include "includes/product_card.html" with produto=produto %}
+        {% empty %}
+            <div class="empty-products">Não encontramos produtos por aqui. Tente outra busca ou volte mais tarde.</div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

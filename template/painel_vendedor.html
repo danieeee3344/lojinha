@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Painel do vendedor{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <header class="catalog-header">
+        {% if user.is_staff %}
+            <p class="eyebrow">Gestão da loja</p>
+            <h1>Administração de peças</h1>
+            <p>Cadastre roupas, imagens, preços e tamanhos no painel administrativo.</p>
+        {% else %}
+            <p class="eyebrow">Sua loja</p>
+            <h1>Painel do vendedor</h1>
+            <p>Acompanhe os produtos da sua coleção.</p>
+        {% endif %}
+    </header>
+    <section class="catalog-content">
+        {% if user.is_staff and perms.lojinha.add_produto %}
+            <a href="{% url 'admin:lojinha_produto_add' %}" class="button-dark">Cadastrar peça</a>
+        {% endif %}
+        {% if user.is_staff and perms.lojinha.view_produto %}
+            <a href="{% url 'admin:lojinha_produto_changelist' %}" class="text-link">Ver todas as peças</a>
+        {% endif %}
+        <div class="table-wrap">
+            <table class="seller-table">
+                <thead><tr><th>Produto</th><th>Preço</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <td>{{ produto.nome }}</td>
+                    <td>R$ {{ produto.preco }}</td>
+                    <td>{% if produto.ativo %}Ativo{% else %}Inativo{% endif %}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">Nenhum produto cadastrado.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}

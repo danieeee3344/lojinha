@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Lojinha | Moda para todos os dias{% endblock %}
+
+{% block content %}
+<div class="campaign-ribbon">
+    <p>Novidades para viver a estação <em>com</em> <strong>estilo</strong> e personalidade</p>
+</div>
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+        <p class="eyebrow">Coleção · novos caminhos</p>
+        <h1 id="hero-title">Vista o que faz você.</h1>
+        <p class="hero-description">Peças que acompanham seu ritmo, seu jeito e todas as versões de você.</p>
+        <a href="{% url 'todos_produtos' %}" class="button-light">Descobrir a coleção</a>
+    </div>
+    <span class="hero-caption">Moda que encontra você</span>
+</section>
+
+<div class="page-shell">
+    <section class="category-section" aria-labelledby="category-title">
+        <div class="section-heading">
+            <div>
+                <h2 id="category-title">Encontre seu estilo</h2>
+                <p>Uma seleção para cada momento e cada versão de você.</p>
+            </div>
+            <a href="{% url 'todos_produtos' %}" class="text-link">Ver tudo</a>
+        </div>
+        <div class="category-grid">
+            {% for categoria in categorias %}
+                <a class="category-tile" href="{% url 'produtos_por_categoria' categoria.slug %}">
+                    <span>{{ categoria.nome }}<small>Descobrir</small></span>
+                </a>
+            {% empty %}
+                <a class="category-tile" href="{% url 'todos_produtos' %}">
+                    <span>Feminino<small>Descobrir</small></span>
+                </a>
+                <a class="category-tile" href="{% url 'todos_produtos' %}">
+                    <span>Masculino<small>Descobrir</small></span>
+                </a>
+                <a class="category-tile" href="{% url 'todos_produtos' %}">
+                    <span>Infantil<small>Descobrir</small></span>
+                </a>
+                <a class="category-tile" href="{% url 'todos_produtos' %}">
+                    <span>Essenciais<small>Descobrir</small></span>
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<section class="editorial-banner">
+    <div>
+        <p class="eyebrow">Inspire-se · escolha com intenção</p>
+        <h2>Seu estilo,<br>sem regras.</h2>
+        <p>Explore novas combinações e encontre peças para acompanhar sua rotina.</p>
+        <a href="{% url 'todos_produtos' %}" class="button-light">Explorar novidades</a>
+    </div>
+</section>
+
+<div class="page-shell">
+    <section class="products-section" id="ofertas" aria-labelledby="products-title">
+        <div class="section-heading">
+            <div>
+                <h2 id="products-title">Peças para amar</h2>
+                <p>Escolhas especiais dos nossos vendedores.</p>
+            </div>
+            <a href="{% url 'todos_produtos' %}" class="text-link">Ver coleção</a>
+        </div>
+        <div class="product-grid">
+            {% for produto in produtos %}
+                {% include "includes/product_card.html" with produto=produto %}
+            {% empty %}
+                <div class="empty-products">Novas peças estão chegando. Volte em breve para descobrir a coleção.</div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

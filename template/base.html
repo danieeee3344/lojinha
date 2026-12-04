@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Moda para todos os dias. Descubra roupas, novidades e ofertas na Lojinha.">
+    <title>{% block title %}Lojinha | Moda para todos os dias{% endblock %}</title>
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="promo-strip">Vitrine informativa · Compras ainda indisponíveis neste site</div>
+    <header class="site-header">
+        <div class="header-main">
+            <a class="brand" href="{% url 'index' %}" aria-label="Lojinha, página inicial">
+                Lojinha
+                <span>MODA & ESTILO</span>
+            </a>
+
+            <form class="search-form" method="GET" action="{% url 'buscar_produtos' %}" role="search">
+                <input type="search" name="q" placeholder="O que você está procurando?" value="{{ request.GET.q }}" aria-label="Buscar produtos">
+                <button type="submit" aria-label="Buscar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+                </button>
+            </form>
+
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% if user.is_staff %}{% url 'admin:index' %}{% else %}{% url 'painel_vendedor' %}{% endif %}" class="header-action" aria-label="{% if user.is_staff %}Painel administrativo{% else %}Painel do vendedor{% endif %}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+                        <span>{% if user.is_staff %}Administração{% else %}Minha conta{% endif %}</span>
+                    </a>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="logout-button" type="submit">Sair</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="header-action">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+                        <span>Entrar</span>
+                    </a>
+                {% endif %}
+                <a href="{% url 'carrinho' %}" class="header-action" aria-label="Carrinho">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+                    <span class="cart-count">{{ carrinho_total|default:0 }}</span>
+                </a>
+            </div>
+        </div>
+        <nav class="category-nav" aria-label="Categorias">
+            <a href="{% url 'todos_produtos' %}">Novidades</a>
+            {% for categoria in categorias_menu %}
+                <a href="{% url 'produtos_por_categoria' categoria.slug %}">{{ categoria.nome }}</a>
+            {% endfor %}
+            <a class="nav-sale" href="{% url 'todos_produtos' %}">Ofertas</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <section class="benefits page-shell" aria-label="Vantagens">
+        <div class="benefit"><strong>Informação transparente</strong><span>Consulte as condições antes de qualquer contratação</span></div>
+        <div class="benefit"><strong>Moda para todos</strong><span>Encontre seu estilo e vista suas escolhas</span></div>
+        <div class="benefit"><strong>Lojas independentes</strong><span>Conheça vendedores e produtos do marketplace</span></div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <section class="footer-about">
+                <a class="footer-brand" href="{% url 'index' %}">Lojinha</a>
+                <p>Moda independente, com informação clara para você escolher.</p>
+                {% if marketplace_info.legal_identity_pending %}
+                    <p class="footer-pending-notice">Identificação legal do operador pendente. Este site está em fase de catálogo e não aceita pedidos ou pagamentos.</p>
+                {% endif %}
+            </section>
+            <nav class="footer-column" aria-label="Informações institucionais">
+                <h2>Institucional</h2>
+                <a href="{% url 'termos' %}">Termos e condições</a>
+                <a href="{% url 'privacidade' %}">Política de privacidade</a>
+                <a href="{% url 'suporte' %}">Suporte e atendimento</a>
+            </nav>
+            <nav class="footer-column" aria-label="Ajuda e compras">
+                <h2>Ajuda e compras</h2>
+                <a href="{% url 'trocas_devolucoes' %}">Trocas e devoluções</a>
+                <a href="{% url 'pagamentos' %}">Formas de pagamento</a>
+                <a href="{% url 'todos_produtos' %}">Explorar produtos</a>
+            </nav>
+            <section class="footer-column">
+                <h2>Atendimento</h2>
+                <a href="mailto:{{ marketplace_info.support_email }}">{{ marketplace_info.support_email }}</a>
+                <p>Canal para dúvidas, privacidade e solicitações relacionadas ao marketplace.</p>
+            </section>
+        </div>
+        <div class="footer-legal">
+            <p>
+                Consulte a legislação:
+                <a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" target="_blank" rel="noopener noreferrer">Código de Defesa do Consumidor</a> ·
+                <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm" target="_blank" rel="noopener noreferrer">Decreto do comércio eletrônico</a> ·
+                <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">LGPD</a>
+            </p>
+            <p class="copyright">&copy; 2026 Lojinha. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="{% static 'js/storefront.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

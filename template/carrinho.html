@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Carrinho{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <header class="catalog-header">
+        <p class="eyebrow">Quase seu</p>
+        <h1>Carrinho</h1>
+    </header>
+    <section class="cart-content">
+        {% if carrinho %}
+            <p>Você tem {{ carrinho|length }} item(ns) no carrinho.</p>
+        {% else %}
+            <p class="eyebrow">Um bom look está esperando por você</p>
+            <p>Seu carrinho está vazio por enquanto.</p>
+            <a href="{% url 'todos_produtos' %}" class="button-dark">Explorar a coleção</a>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

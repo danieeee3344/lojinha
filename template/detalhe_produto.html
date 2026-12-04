@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ produto.nome }} | Lojinha{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <article class="detail-layout">
+        <div>
+            {% if produto.imagem %}
+                <img src="{{ produto.imagem.url }}" class="detail-image" alt="{{ produto.nome }}">
+            {% else %}
+                <div class="detail-image product-placeholder">Imagem indisponível</div>
+            {% endif %}
+        </div>
+        <div class="detail-info">
+            <p class="eyebrow">{{ produto.vendedor.nome_loja }}</p>
+            <h1>{{ produto.nome }}</h1>
+            {% if produto.categoria %}
+                <a class="text-link" href="{% url 'produtos_por_categoria' produto.categoria.slug %}">{{ produto.categoria.nome }}</a>
+            {% endif %}
+            <p class="detail-price">
+                {% if produto.preco_promocional %}
+                    <span class="product-price-old">R$ {{ produto.preco }}</span>
+                    <span class="product-price-sale">R$ {{ produto.preco_promocional }}</span>
+                {% else %}
+                    R$ {{ produto.preco }}
+                {% endif %}
+            </p>
+            <p class="detail-description">{{ produto.descricao|default:"Uma peça especial para compor o seu estilo." }}</p>
+            {% if produto.tamanhos.exists %}
+                <div class="size-options" aria-label="Tamanhos disponíveis">
+                    <span class="size-label">Tamanhos disponíveis</span>
+                    <div class="size-list">
+                        {% for tamanho in produto.tamanhos.all %}
+                            <span class="size-chip">{{ tamanho.nome }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+            <p class="detail-store">Vendido por <a href="{% url 'perfil_loja' produto.vendedor.slug %}">{{ produto.vendedor.nome_loja }}</a></p>
+        </div>
+    </article>
+</div>
+{% endblock %}

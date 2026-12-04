@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrar{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <section class="form-panel">
+        <p class="eyebrow">Que bom ter você de volta</p>
+        <h1>Entrar</h1>
+        {% if form.errors %}
+            <p class="form-error" role="alert">Usuário ou senha inválidos.</p>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="button-dark">Acessar minha conta</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

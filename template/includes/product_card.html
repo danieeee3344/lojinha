@@ -1,0 +1,25 @@
+<article class="product-card">
+    <a class="product-image-wrap" href="{% url 'detalhe_produto' produto.slug %}" aria-label="Ver {{ produto.nome }}">
+        {% if produto.imagem %}
+            <img class="product-image" src="{{ produto.imagem.url }}" alt="{{ produto.nome }}" loading="lazy">
+        {% else %}
+            <div class="product-placeholder" aria-label="Imagem indisponível">Lojinha</div>
+        {% endif %}
+        {% if produto.preco_promocional %}
+            <span class="product-badge">Oferta</span>
+        {% endif %}
+        <span class="product-hover-action" aria-hidden="true">Ver peça</span>
+    </a>
+    <div class="product-meta">
+        <a class="product-vendor" href="{% url 'perfil_loja' produto.vendedor.slug %}">{{ produto.vendedor.nome_loja }}</a>
+        <a class="product-name" href="{% url 'detalhe_produto' produto.slug %}">{{ produto.nome }}</a>
+        <p class="product-price">
+            {% if produto.preco_promocional %}
+                <span class="product-price-old">R$ {{ produto.preco }}</span>
+                <span class="product-price-sale">R$ {{ produto.preco_promocional }}</span>
+            {% else %}
+                <span>R$ {{ produto.preco }}</span>
+            {% endif %}
+        </p>
+    </div>
+</article>

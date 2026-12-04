@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Formas de pagamento | Lojinha{% endblock %}
+
+{% block content %}
+<div class="page-shell legal-shell">
+    <header class="catalog-header legal-header">
+        <p class="eyebrow">Institucional · segurança</p>
+        <h1>Formas de pagamento</h1>
+        <p>Saiba o que está disponível e como identificar uma cobrança legítima.</p>
+    </header>
+
+    <article class="legal-content">
+        <aside class="legal-alert" role="status">
+            <strong>Nenhuma forma de pagamento está habilitada neste site.</strong>
+            <p>Não há checkout, cobrança por cartão, Pix, boleto ou transferência. Não faça pagamentos relacionados a esta vitrine nem envie comprovantes por e-mail ou mensagem.</p>
+        </aside>
+
+        <section>
+            <h2>O que acontece hoje</h2>
+            <p>Os preços e produtos exibidos têm caráter informativo. O site não gera pedido, link de pagamento, QR Code Pix ou boleto e não recebe dados de pagamento. Os métodos de pagamento aceitos pelos vendedores em eventuais negociações realizadas fora do site devem ser confirmados diretamente com o fornecedor; não são métodos processados ou garantidos pela Lojinha.</p>
+        </section>
+
+        <section>
+            <h2>Antes de habilitar pagamentos online</h2>
+            <p>Um futuro checkout deverá informar, antes da confirmação, o preço total, despesas adicionais, condições de pagamento, disponibilidade e prazo de entrega; permitir revisar e corrigir os dados do pedido; confirmar a contratação; e disponibilizar o contrato e canais eficazes de atendimento. Cada meio de pagamento, parcelamento, juros, prazo de aprovação e regras de reembolso deverá ser descrito de forma clara. Nenhuma dessas condições está ativa hoje.</p>
+        </section>
+
+        <section>
+            <h2>Como se proteger</h2>
+            <ul>
+                <li>Não pague por uma cobrança que afirme ter sido gerada por este site: o checkout está indisponível.</li>
+                <li>Não compartilhe senha, código de segurança de cartão ou códigos recebidos por SMS.</li>
+                <li>Em uma negociação direta com vendedor, confira a identidade do fornecedor, o valor total e as condições antes de transferir dinheiro.</li>
+                <li>Se receber uma cobrança em nome da Lojinha, encaminhe a mensagem para <a href="mailto:{{ marketplace_info.support_email }}">{{ marketplace_info.support_email }}</a> sem abrir anexos suspeitos.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Reembolsos</h2>
+            <p>Como não há pagamento processado pela plataforma, não existe atualmente um fluxo de estorno da Lojinha. Isso não elimina as obrigações do vendedor que recebeu um pagamento nem os direitos que a legislação assegura ao consumidor em relação à contratação feita.</p>
+        </section>
+
+        <p class="legal-sources">Referências: Código de Defesa do Consumidor (Lei nº 8.078/1990) e Decreto nº 7.962/2013, especialmente arts. 2º, 4º e 5º.</p>
+    </article>
+</div>
+{% endblock %}

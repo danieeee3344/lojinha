@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ vendedor.nome_loja }} | Lojinha{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <header class="catalog-header">
+        <p class="eyebrow">Conheça quem faz</p>
+        <h1>{{ vendedor.nome_loja }}</h1>
+        <p>Peças selecionadas desta loja.</p>
+    </header>
+    <section class="catalog-content product-grid" aria-label="Produtos da loja">
+        {% for produto in produtos %}
+            {% include "includes/product_card.html" with produto=produto %}
+        {% empty %}
+            <div class="empty-products">Esta loja ainda está preparando sua coleção.</div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

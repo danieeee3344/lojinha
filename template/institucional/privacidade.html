@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Política de privacidade | Lojinha{% endblock %}
+
+{% block content %}
+<div class="page-shell legal-shell">
+    <header class="catalog-header legal-header">
+        <p class="eyebrow">Institucional · seus dados</p>
+        <h1>Política de privacidade</h1>
+        <p>O que o site pode tratar, para quais finalidades e como falar conosco.</p>
+        <p class="legal-updated">Informações atualizadas em 4 de dezembro de 2026.</p>
+    </header>
+
+    <article class="legal-content">
+        <aside class="legal-alert" role="status">
+            <strong>Identificação do controlador ainda pendente.</strong>
+            <p>O responsável legal pelo tratamento ainda não foi informado pelo operador. O canal de contato disponível para dúvidas e solicitações sobre dados pessoais é <a href="mailto:{{ marketplace_info.support_email }}">{{ marketplace_info.support_email }}</a>.</p>
+        </aside>
+
+        <section>
+            <h2>1. Quem decide sobre o tratamento</h2>
+            <p>O controlador é a pessoa ou organização que decide como e por que os dados pessoais são tratados. A identidade jurídica do controlador deste marketplace, seu CNPJ/CPF, endereço e eventual encarregado ainda não foram cadastrados. Essas informações precisam ser definidas e publicadas antes da operação comercial. Este aviso descreve as funções atualmente visíveis no site e deverá ser atualizado quando a operação e seus fornecedores forem formalizados.</p>
+        </section>
+
+        <section>
+            <h2>2. Dados tratados e finalidades</h2>
+            <ul>
+                <li><strong>Conta:</strong> nome de usuário e credencial de acesso para autenticação. A senha é armazenada como hash Argon2 e não em texto legível.</li>
+                <li><strong>Funcionamento e segurança:</strong> dados técnicos de sessão e cookies necessários, incluindo mecanismos de sessão e proteção contra falsificação de requisição (CSRF), para manter o acesso e proteger formulários.</li>
+                <li><strong>Contato:</strong> informações que você optar por incluir ao enviar um e-mail para o canal de atendimento, para que possamos responder.</li>
+                <li><strong>Conteúdo do marketplace:</strong> dados de produtos, lojas e imagens enviados pelos vendedores para exibição no catálogo.</li>
+            </ul>
+            <p>O site não oferece atualmente checkout, não coleta dados de cartão e não registra pedidos ou pagamentos. Não informe dados financeiros, documentos ou dados sensíveis por e-mail, a menos que haja necessidade legítima e instruções apropriadas.</p>
+        </section>
+
+        <section>
+            <h2>3. Cookies e recursos de terceiros</h2>
+            <p>Cookies de sessão e de proteção CSRF são usados para funções essenciais. O navegador também carrega a biblioteca de animação GSAP por meio do cdnjs (Cloudflare) e imagens hospedadas no Unsplash. Ao solicitar esses recursos, o dispositivo pode transmitir ao respectivo fornecedor dados técnicos, como endereço IP, informações do navegador e horário da requisição; esses fornecedores podem operar fora do Brasil e aplicar suas próprias políticas. O operador ainda não documentou contratos, localização, retenção ou configuração desses serviços. Não há checkout ou ferramenta de análise de audiência configurada no projeto.</p>
+        </section>
+
+        <section>
+            <h2>4. Compartilhamento, armazenamento e retenção</h2>
+            <p>Os dados podem ser tratados pelos prestadores técnicos necessários para hospedar e proteger o site, além dos fornecedores externos descritos acima. O operador ainda precisa identificar esses prestadores, definir prazos de retenção e confirmar os locais de armazenamento. Em regra, dados de conta devem ser mantidos apenas enquanto necessários para a finalidade, segurança e obrigações legais, com eliminação ou anonimização quando cabível. A retenção de registros técnicos depende da configuração do serviço de hospedagem, ainda não informada.</p>
+        </section>
+
+        <section>
+            <h2>5. Seus direitos e como solicitá-los</h2>
+            <p>Nos termos da Lei Geral de Proteção de Dados Pessoais, você pode solicitar confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação quando cabível, informação sobre compartilhamentos, portabilidade nos termos da regulamentação e revogação do consentimento quando essa for a base utilizada. Envie sua solicitação para <a href="mailto:{{ marketplace_info.support_email }}">{{ marketplace_info.support_email }}</a>, indicando como podemos localizar os dados. Poderemos pedir confirmação proporcional de identidade para proteger sua conta. Alguns dados podem ser mantidos quando uma obrigação legal ou outra hipótese legal justificar a retenção.</p>
+        </section>
+
+        <section>
+            <h2>6. Segurança e mudanças</h2>
+            <p>São usadas medidas técnicas de acesso e proteção compatíveis com as funções implementadas, mas nenhum serviço conectado à internet pode prometer segurança absoluta. Notificaremos alterações relevantes desta política nesta página. Este texto não substitui a identificação do controlador nem a definição interna de práticas e prazos de retenção.</p>
+        </section>
+
+        <p class="legal-sources">Referência: Lei nº 13.709/2018 (LGPD), especialmente arts. 6º, 9º, 18, 19, 41 e 46.</p>
+    </article>
+</div>
+{% endblock %}

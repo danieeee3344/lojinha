@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Suporte e atendimento | Lojinha{% endblock %}
+
+{% block content %}
+<div class="page-shell legal-shell">
+    <header class="catalog-header legal-header">
+        <p class="eyebrow">Institucional · podemos ajudar</p>
+        <h1>Suporte e atendimento</h1>
+        <p>Um canal para dúvidas sobre o catálogo, vendedores e privacidade.</p>
+    </header>
+
+    <article class="legal-content">
+        <aside class="legal-alert" role="status">
+            <strong>Atendimento exclusivamente por e-mail neste momento.</strong>
+            <p>Não há telefone, WhatsApp, chat ou prazo de resposta publicados. O canal abaixo está disponível para contato.</p>
+        </aside>
+
+        <section>
+            <h2>Fale conosco</h2>
+            <p>Envie sua mensagem para <a class="support-email" href="mailto:{{ marketplace_info.support_email }}">{{ marketplace_info.support_email }}</a>.</p>
+            <p>Para ajudar na análise, inclua o assunto da solicitação e, quando relevante, o nome da loja ou o endereço da página do produto. Não envie senha, número completo de cartão, código de segurança, documento pessoal ou outros dados sensíveis por e-mail.</p>
+        </section>
+
+        <section>
+            <h2>Sobre o marketplace</h2>
+            <p>A Lojinha está em fase de catálogo informativo. A plataforma foi concebida para aproximar consumidores e vendedores independentes, mas ainda não recebe pedidos nem pagamentos. Para dúvidas sobre uma compra feita fora deste site, procure também o vendedor responsável e guarde comprovantes e conversas da contratação.</p>
+            <p>Os dados jurídicos do operador ainda não foram cadastrados. Antes de iniciar vendas, serão publicados nesta página e nos termos o responsável legal, endereço e demais informações de atendimento exigidas.</p>
+        </section>
+
+        <section>
+            <h2>Privacidade e dados pessoais</h2>
+            <p>Use o mesmo endereço de e-mail para pedir acesso, correção ou exclusão de dados pessoais ou tirar dúvidas sobre a política de privacidade. Poderemos confirmar informações mínimas para localizar a conta e evitar que dados sejam entregues a outra pessoa.</p>
+            <a class="legal-inline-link" href="{% url 'privacidade' %}">Leia a política de privacidade</a>
+        </section>
+
+        <section>
+            <h2>Trocas e devoluções</h2>
+            <p>O site ainda não conclui compras. Se você já contratou diretamente com um vendedor, entre em contato com ele e, se precisar, escreva para o atendimento. Os direitos legais do consumidor permanecem válidos e não são limitados por este aviso.</p>
+            <a class="legal-inline-link" href="{% url 'trocas_devolucoes' %}">Consulte seus direitos e orientações</a>
+        </section>
+    </article>
+</div>
+{% endblock %}

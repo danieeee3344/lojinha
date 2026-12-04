@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Termos e condições | Lojinha{% endblock %}
+
+{% block content %}
+<div class="page-shell legal-shell">
+    <header class="catalog-header legal-header">
+        <p class="eyebrow">Institucional · transparência</p>
+        <h1>Termos e condições</h1>
+        <p>Informações sobre o marketplace, os vendedores e o uso deste site.</p>
+        <p class="legal-updated">Informações atualizadas em 4 de dezembro de 2026.</p>
+    </header>
+
+    <article class="legal-content">
+        <aside class="legal-alert" role="status">
+            <strong>O site ainda não aceita pedidos nem pagamentos.</strong>
+            <p>A Lojinha está funcionando como catálogo informativo. Não envie dinheiro, dados de cartão ou comprovantes por e-mail ou mensagem em razão de produtos exibidos aqui.</p>
+        </aside>
+
+        <section>
+            <h2>1. Quem opera o marketplace</h2>
+            {% if marketplace_info.operator_name and marketplace_info.operator_document and marketplace_info.operator_address %}
+                <p><strong>Responsável:</strong> {{ marketplace_info.operator_name }} · {{ marketplace_info.operator_document }} · {{ marketplace_info.operator_address }}.</p>
+            {% else %}
+                <p><strong>A identificação jurídica do operador ainda não foi cadastrada.</strong> Nome empresarial, CNPJ/CPF e endereço físico devem ser informados antes de oferecer contratação pela internet. Até que esses dados sejam publicados, este site não deve ser usado para concluir vendas.</p>
+            {% endif %}
+            <p>O contato eletrônico disponível é <a href="mailto:{{ marketplace_info.support_email }}">{{ marketplace_info.support_email }}</a>. O horário e o prazo de atendimento ainda não foram definidos.</p>
+        </section>
+
+        <section>
+            <h2>2. Papel da plataforma e dos vendedores</h2>
+            <p>A Lojinha foi concebida como marketplace: vendedores independentes anunciam suas peças e a plataforma organiza a vitrine e aproxima vendedores e consumidores. O vendedor responsável por cada peça deve ser claramente identificado antes de qualquer contratação. A participação de um vendedor independente não elimina os direitos assegurados ao consumidor nem afasta responsabilidades previstas em lei para cada participante da cadeia de fornecimento.</p>
+            <p>No estado atual, não há checkout, confirmação de pedido, processamento de pagamento ou contratação concluída neste site. Uma listagem ou o preço exibido não representa, por si só, confirmação de disponibilidade ou de compra.</p>
+        </section>
+
+        <section>
+            <h2>3. Informações que devem anteceder uma futura compra</h2>
+            <p>Antes de habilitar pedidos, a plataforma deverá apresentar de forma clara, legível e ostensiva, conforme a legislação aplicável:</p>
+            <ul>
+                <li>identificação e contato do fornecedor responsável, inclusive dados cadastrais e endereço físico e eletrônico;</li>
+                <li>características essenciais da peça, tamanhos e disponibilidade;</li>
+                <li>preço total, despesas adicionais, condições de pagamento, restrições e prazo/forma de entrega;</li>
+                <li>meios para corrigir erros antes da contratação, confirmação do pedido e acesso ao contrato;</li>
+                <li>canal eficaz para dúvidas, reclamações, suspensão ou cancelamento.</li>
+            </ul>
+            <p>As condições específicas de uma oferta somente poderão ser apresentadas como disponíveis para compra quando esses recursos estiverem efetivamente implementados.</p>
+        </section>
+
+        <section>
+            <h2>4. Direitos do consumidor</h2>
+            <p>Nenhuma disposição destes termos limita direitos previstos no Código de Defesa do Consumidor. Nas contratações realizadas fora do estabelecimento comercial, o consumidor pode exercer o direito de arrependimento no prazo legal, observadas as regras aplicáveis. Informações, anúncios e ofertas devem ser claras e verdadeiras, e as condições efetivamente anunciadas vinculam o fornecedor nos termos da lei.</p>
+        </section>
+
+        <section>
+            <h2>5. Uso do site e propriedade intelectual</h2>
+            <p>Use a vitrine de forma lícita, sem tentar comprometer sua segurança, acessar contas alheias ou publicar conteúdo ilegal. Marcas, fotografias, textos e demais materiais pertencem aos respectivos titulares ou são usados mediante autorização. A publicação de uma peça por um vendedor não transfere seus direitos autorais ao usuário.</p>
+        </section>
+
+        <section>
+            <h2>6. Alterações e contato</h2>
+            <p>Estes avisos poderão ser atualizados para refletir mudanças no serviço ou na legislação. A versão vigente ficará publicada nesta página, com a data de atualização. Para dúvidas sobre estes termos, escreva para <a href="mailto:{{ marketplace_info.support_email }}">{{ marketplace_info.support_email }}</a>.</p>
+        </section>
+
+        <p class="legal-sources">Referências: Código de Defesa do Consumidor (Lei nº 8.078/1990), especialmente arts. 6º, 30, 31 e 49; Decreto nº 7.962/2013, especialmente arts. 2º, 4º e 5º.</p>
+    </article>
+</div>
+{% endblock %}

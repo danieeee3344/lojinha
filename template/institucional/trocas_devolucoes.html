@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Trocas e devoluções | Lojinha{% endblock %}
+
+{% block content %}
+<div class="page-shell legal-shell">
+    <header class="catalog-header legal-header">
+        <p class="eyebrow">Institucional · seus direitos</p>
+        <h1>Trocas e devoluções</h1>
+        <p>Orientações transparentes, sem restringir os direitos previstos em lei.</p>
+        <p class="legal-updated">Informações atualizadas em 4 de dezembro de 2026.</p>
+    </header>
+
+    <article class="legal-content">
+        <aside class="legal-alert" role="status">
+            <strong>Não há compras concluídas por este site no momento.</strong>
+            <p>O marketplace não possui checkout nem canal para receber ou reembolsar pagamentos. Não envie uma peça ou dados financeiros sem antes combinar o procedimento com o vendedor da compra.</p>
+        </aside>
+
+        <section>
+            <h2>1. Direito de arrependimento em compras a distância</h2>
+            <p>Quando uma compra é realizada fora do estabelecimento comercial, inclusive pela internet, o consumidor pode desistir no prazo de 7 dias contado da assinatura do contrato ou do recebimento do produto, conforme o caso, sem precisar justificar a decisão. O fornecedor deve receber a manifestação, confirmar seu recebimento e providenciar a devolução dos valores pagos, inclusive despesas de entrega, conforme a legislação. O exercício desse direito não pode ser condicionado a uma justificativa ou a uma cobrança de penalidade.</p>
+            <p>Este prazo legal não é reduzido por regras internas de loja. Para uma contratação futura dentro do marketplace, a forma de solicitar a desistência e as instruções para devolver a peça deverão estar disponíveis de modo simples e eficaz.</p>
+        </section>
+
+        <section>
+            <h2>2. Produto com defeito ou diferente do anunciado</h2>
+            <p>Se o produto apresentar vício, procure o vendedor identificado na oferta e relate o problema assim que possível, guardando a confirmação da compra e registros de contato. O Código de Defesa do Consumidor prevê regras de responsabilidade e prazos próprios para reclamar de vícios aparentes ou de fácil constatação e de vícios ocultos. Quando aplicável, o fornecedor dispõe do prazo legal para sanar o vício; se isso não ocorrer, a lei prevê alternativas ao consumidor. A solução depende dos fatos e não é substituída por uma política comercial mais restritiva.</p>
+        </section>
+
+        <section>
+            <h2>3. Como pedir orientação</h2>
+            <p>Como o checkout não está habilitado, o site ainda não gera número de pedido nem etiqueta de postagem. Para uma compra feita diretamente com um vendedor, contate esse fornecedor primeiro. Se precisar de ajuda sobre a atuação do marketplace, escreva para <a href="mailto:{{ marketplace_info.support_email }}">{{ marketplace_info.support_email }}</a>, descrevendo o ocorrido e indicando o vendedor. Não inclua dados de cartão ou senhas.</p>
+            <p>O endereço para devoluções e o procedimento logístico do marketplace ainda não foram definidos. Para uma venda online futura, essas instruções e a identificação do fornecedor responsável deverão ser informadas antes da contratação e no atendimento pós-venda.</p>
+        </section>
+
+        <section>
+            <h2>4. Nenhuma renúncia de direitos</h2>
+            <p>Esta página é informativa e não cria uma barreira ao exercício de direitos do consumidor. Se houver conflito entre um procedimento comercial e a legislação aplicável, prevalecem os direitos garantidos por lei. É possível também procurar os órgãos de defesa do consumidor ou os canais oficiais competentes.</p>
+        </section>
+
+        <p class="legal-sources">Referências: Código de Defesa do Consumidor (Lei nº 8.078/1990), especialmente arts. 18, 26 e 49; Decreto nº 7.962/2013, especialmente art. 5º.</p>
+    </article>
+</div>
+{% endblock %}
