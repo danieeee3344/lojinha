@@ -501,6 +501,7 @@ input {
 
 .product-image-wrap {
     position: relative;
+    display: block;
     aspect-ratio: 3 / 4;
     overflow: hidden;
     background: #f1f0eb;

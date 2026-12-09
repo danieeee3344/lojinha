@@ -40,6 +40,7 @@ Prepare o banco e inicie o servidor local:
 
 ```bash
 python manage.py migrate
+python manage.py popular_loja
 python manage.py createsuperuser
 python manage.py runserver
 ```
@@ -47,6 +48,26 @@ python manage.py runserver
 O SQLite local (`db.sqlite3`), arquivos enviados (`media/`) e arquivos de
 ambiente são ignorados pelo Git. Em produção, configure armazenamento persistente
 para o banco e as imagens.
+
+## Peças de demonstração
+
+Como o banco e a pasta `media/` não vão para o Git, as imagens enviadas pelo
+admin ficam só no computador de quem as enviou. Para que todos vejam a vitrine
+com fotos, as imagens de demonstração ficam versionadas em
+`lojinha/seed/imagens/` e o comando abaixo cadastra as categorias, a loja
+"Lojinha Demo" e oito peças com preço, tamanhos e foto. As fotos são do
+Unsplash, sob licença gratuita; a origem de cada uma está em
+`lojinha/seed/CREDITOS.md`. Para cadastrar tudo, rode:
+
+```bash
+python manage.py popular_loja
+```
+
+O comando pode ser executado mais de uma vez sem duplicar dados. Para trocar as
+imagens, substitua o arquivo `.jpg` de mesmo nome em `lojinha/seed/imagens/` e
+rode `python manage.py popular_loja --recriar-imagens`. Para adicionar uma peça,
+inclua a imagem nessa pasta e um item na lista `PRODUTOS` de
+`lojinha/management/commands/popular_loja.py`.
 
 ## Administração de produtos
 

@@ -1,4 +1,10 @@
-from django.test import TestCase
+import io
+import os
+import shutil
+import tempfile
+
+from django.core.management import call_command
+from django.test import TestCase, override_settings
 from django.contrib.auth.models import User
 from django.urls import reverse
 
@@ -168,3 +174,38 @@ class StorefrontRenderingTests(TestCase):
 
         self.assertContains(response, "Administração")
         self.assertContains(response, reverse("admin:index"))
+
+
+class PopularLojaCommandTests(TestCase):
+    def setUp(self):
+        self.media_root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.media_root, ignore_errors=True)
+        override = override_settings(MEDIA_ROOT=self.media_root)
+        override.enable()
+        self.addCleanup(override.disable)
+
+    def test_cadastra_pecas_com_imagens(self):
+        call_command("popular_loja", stdout=io.StringIO())
+
+        produtos = Produto.objects.all()
+        self.assertEqual(produtos.count(), 8)
+        for produto in produtos:
+            with self.subTest(produto=produto.slug):
+                self.assertTrue(produto.imagem)
+                self.assertTrue(os.path.exists(produto.imagem.path))
+                self.assertTrue(produto.tamanhos.exists())
+
+        response = self.client.get(reverse("index"))
+        self.assertContains(response, produtos.first().imagem.url)
+
+    def test_pode_rodar_mais_de_uma_vez(self):
+        call_command("popular_loja", stdout=io.StringIO())
+        imagem = Produto.objects.get(slug="calca-jeans-reta").imagem.name
+
+        call_command("popular_loja", stdout=io.StringIO())
+
+        self.assertEqual(Produto.objects.count(), 8)
+        self.assertEqual(Vendedor.objects.filter(nome_loja="Lojinha Demo").count(), 1)
+        self.assertEqual(
+            Produto.objects.get(slug="calca-jeans-reta").imagem.name, imagem
+        )
